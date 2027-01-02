@@ -1,0 +1,95 @@
+<!-- HK Studio Gallery: paste this section where the Gallery section belongs in index.html -->
+<section id="gallery" class="gallery-section">
+  <div class="section-heading">
+    <p class="eyebrow">OUR WORK</p>
+    <h2>Wedding <span>Gallery</span></h2>
+    <p>Real moments, beautifully captured by HK Studio.</p>
+  </div>
+
+  <div class="hk-gallery-grid">
+    <a class="hk-gallery-item" href="assets/gallery/wedding-01.webp" data-gallery-image aria-label="Open wedding couple portrait">
+      <img src="assets/gallery/wedding-01.webp" alt="Wedding couple portrait by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-02.webp" data-gallery-image aria-label="Open traditional wedding ritual">
+      <img src="assets/gallery/wedding-02.webp" alt="Traditional wedding ritual by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-03.webp" data-gallery-image aria-label="Open wedding ceremony moment">
+      <img src="assets/gallery/wedding-03.webp" alt="Wedding ceremony moment by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-04.webp" data-gallery-image aria-label="Open blessing the groom">
+      <img src="assets/gallery/wedding-04.webp" alt="Blessing the groom by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-05.webp" data-gallery-image aria-label="Open jaimala ceremony">
+      <img src="assets/gallery/wedding-05.webp" alt="Jaimala ceremony by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-06.webp" data-gallery-image aria-label="Open wedding garland exchange">
+      <img src="assets/gallery/wedding-06.webp" alt="Wedding garland exchange by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-07.webp" data-gallery-image aria-label="Open bride and groom celebration">
+      <img src="assets/gallery/wedding-07.webp" alt="Bride and groom celebration by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-08.webp" data-gallery-image aria-label="Open bridal portrait">
+      <img src="assets/gallery/wedding-08.webp" alt="Bridal portrait by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-09.webp" data-gallery-image aria-label="Open bridal mehndi portrait">
+      <img src="assets/gallery/wedding-09.webp" alt="Bridal mehndi portrait by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-10.webp" data-gallery-image aria-label="Open bride's wedding look">
+      <img src="assets/gallery/wedding-10.webp" alt="Bride's wedding look by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-11.webp" data-gallery-image aria-label="Open elegant bridal portrait">
+      <img src="assets/gallery/wedding-11.webp" alt="Elegant bridal portrait by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-12.webp" data-gallery-image aria-label="Open wedding couple portrait">
+      <img src="assets/gallery/wedding-12.webp" alt="Wedding couple portrait by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-13.webp" data-gallery-image aria-label="Open bride and groom together">
+      <img src="assets/gallery/wedding-13.webp" alt="Bride and groom together by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-14.webp" data-gallery-image aria-label="Open bridal close-up portrait">
+      <img src="assets/gallery/wedding-14.webp" alt="Bridal close-up portrait by HK Studio" loading="lazy" decoding="async">
+    </a>
+    <a class="hk-gallery-item" href="assets/gallery/wedding-15.webp" data-gallery-image aria-label="Open wedding couple moment">
+      <img src="assets/gallery/wedding-15.webp" alt="Wedding couple moment by HK Studio" loading="lazy" decoding="async">
+    </a>
+  </div>
+</section>
+
+<div class="hk-lightbox" id="hkGalleryLightbox" aria-hidden="true">
+  <button class="hk-lightbox-close" type="button" aria-label="Close image">&times;</button>
+  <img src="" alt="Wedding photograph enlarged">
+</div>
+
+<script>
+(() => {
+  const lightbox = document.getElementById('hkGalleryLightbox');
+  if (!lightbox) return;
+  const lightboxImage = lightbox.querySelector('img');
+  const closeButton = lightbox.querySelector('.hk-lightbox-close');
+
+  document.querySelectorAll('[data-gallery-image]').forEach((item) => {
+    item.addEventListener('click', (event) => {
+      event.preventDefault();
+      lightboxImage.src = item.href;
+      lightboxImage.alt = item.querySelector('img')?.alt || 'HK Studio wedding photograph';
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('hk-lightbox-open');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImage.src = '';
+    document.body.classList.remove('hk-lightbox-open');
+  }
+  closeButton.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
